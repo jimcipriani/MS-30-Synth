@@ -1,0 +1,12 @@
+partdown 2
+part "Base screw" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "304 stainless" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#8f9296"
+  sketch half on xz { half = polygon([[0, 0], [2.9, 0], [1.5, 1.6], [1.5, 8], [0, 8]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.bottom, at: [0, 0], d: 2, depth: 1.2)
+  frame seat = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Base screw" {
+  material "304 stainless"
+  color "#c4c7ca"
+  bought
+  designation "ISO 10642 M3 x 8"
+  sketch half on xz { half = polygon([[0, 0], [2.9, 0], [1.5, 1.6], [1.5, 8], [0, 8]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.bottom, at: [0, 0], d: 2, depth: 1.2)
+  frame seat = place(body.bottom, at: [0, 0])
+}

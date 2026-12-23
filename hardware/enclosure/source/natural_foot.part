@@ -1,0 +1,11 @@
+partdown 2
+part "Rubber foot" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Silicone rubber" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#5a5a5a"
+  sketch plan on xy { outline = circle(d: 12) }
+  pad = extrude(plan, 2)
+  frame seat = place(pad.top, at: [0, 0])
+}

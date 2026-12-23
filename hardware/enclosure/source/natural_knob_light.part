@@ -1,0 +1,24 @@
+partdown 2
+part "Light knob" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Clear anodized aluminum" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#2f3032"
+  param d: length = 12.5 in 11..20 "Diameter"
+  param h: length = 6.1 in 5.8..14 "Height"
+  // A plain cylinder, floating just above the panel
+  sketch plan on xy { outline = circle(d: d) }
+  body = extrude(plan, h)
+  top_edge = fillet(edges(body.top, body.sides), 0.7)
+  // Slides onto the pot's shaft. Metal can't grip it as plastic does, so a set screw holds it
+  bore = hole(body.bottom, at: [0, 0], d: 6.1, depth: 4.9)
+  // Shows where it points
+  sketch pointer_plan on body.top { line = rect(1.2, d / 2 - 1, center: [0, d / 4 + 0.5], corner: 0.55) }
+  pointer = cut(pointer_plan, depth: 0.5)
+  color pointer.floor "#d9dbdd"
+  frame grip_side = place(origin: [0, d / 2, 2.6], z: [0, 1, 0], x: [1, 0, 0])
+  set_screw = hole(grip_side, at: [0, 0], thread: "M3", depth: d / 2 - 2)
+  frame grub = place(origin: [0, 6.02, 2.6], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, -0.6], z: [0, 0, -1], x: [1, 0, 0])
+}

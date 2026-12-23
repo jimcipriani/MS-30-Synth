@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T01:40:00Z"
+ },
+ "title": "Semi-modular desktop synth 2027",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Play a patch and sweep the filter"
+  },
+  {
+   "title": "Test panel",
+   "about": "Does it sag when you push a plug in?"
+  },
+  {
+   "title": "Build it",
+   "about": "Make the parts and put them together"
+  }
+ ]
+}

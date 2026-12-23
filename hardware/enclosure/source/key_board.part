@@ -1,0 +1,12 @@
+partdown 2
+part "Key board" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5f6b66"
+  made by "PCB fabrication"
+  bought
+  designation "Key board, 1.6 mm FR4"
+  // rough: outline and main switches only; the circuit itself isn't designed
+  sketch plan on xy(3.5) { outline = rect(487, 122.65, center: [0, -0.825], corner: 2.5) - repeat(circle(d: 7.4), at: [[-218.75, 60], [-62.5, 60], [62.5, 60], [218.75, 60], [-235, -56.25], [-65.6875, -56.25], [52.0625, -56.25], [209.0625, -56.25]]) - repeat(rect(7.4, 15.6), at: [[-65.6875, -60.3], [52.0625, -60.3], [209.0625, -60.3]]) }
+  board = extrude(plan, 1.6)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

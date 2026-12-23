@@ -1,0 +1,15 @@
+partdown 2
+part "Keyboard lettering" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Clear anodized aluminum" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#232426"
+  // A laser takes the dark anodizing off, so the letters show light
+  // rough: drawn 0.02 proud of the top, so that they can be seen
+  sketch label_plan on xy(18) {
+    m0 = text("TOUCH", height: 2.125, stroke: 0.425, at: [-222.5, -55.625], align: center)
+  }
+  labels = extrude(label_plan, 0.02)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

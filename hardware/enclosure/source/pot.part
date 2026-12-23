@@ -1,0 +1,15 @@
+partdown 2
+part "Potentiometer" {
+  material "Phenolic and brass" (density: 0.0022 g/mm3)
+  color "#7a7a7a"
+  bought
+  designation "Alps RK09K1130A6S, 10k, 15 mm shaft"
+  // The body stands on the circuit board
+  sketch can_plan on xy(-11) { outline = rect(9.8, 11, corner: 0.5) }
+  can = extrude(can_plan, 6.8)
+  // The tip is 15 above the circuit board
+  // rough: the flat on the shaft isn't drawn
+  sketch shaft_plan on xy(-4.2) { shaft = circle(d: 6) }
+  shaft = extrude(shaft_plan, 8.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

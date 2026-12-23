@@ -1,0 +1,635 @@
+{
+ "title": "Build it",
+ "about": "Make the synth and put it together",
+ "show": "build",
+ "format": "2.118",
+ "buy": [
+  {
+   "name": "OLED module, 1.3 inch, 128 x 64, white, I2C",
+   "note": "Shows the setting you are turning. Its four pins drop into a low 5 mm socket on main board rev C. Check the pin order printed on your module: it must read GND, VCC, SCL, SDA",
+   "count": 1
+  },
+  {
+   "name": "6061-T651 aluminum plate",
+   "note": "One piece for the case, larger than {synth_shell.width as length} by {synth_shell.depth as length} and at least {synth_shell.height as length} thick after skimming",
+   "count": 1
+  },
+  {
+   "name": "6061-T6 aluminum sheet, {synth_base.thick as length} thick",
+   "note": "For the base. The laser shop usually supplies it",
+   "count": 1
+  },
+  {
+   "name": "ABS in near-black, light gray and white",
+   "note": "For molding the plastic parts. Skip it if a print service makes them"
+  },
+  {
+   "name": "Glue for metal and plastic",
+   "note": "Gel type, for the collars and light pipes",
+   "count": 1
+  },
+  {
+   "name": "Rosin-core solder",
+   "note": "0.7 mm",
+   "count": 1
+  },
+  {
+   "name": "3.5 mm mono patch cables",
+   "note": "15 to 30 cm long",
+   "count": 6
+  },
+  {
+   "name": "Flat ribbon cable",
+   "note": "Joins the key board to the synth board. Its connector and number of wires come from the circuit design",
+   "count": 1
+  },
+  {
+   "name": "Medium-strength thread locker",
+   "note": "A tiny drop on each knob's set screw",
+   "count": 1
+  },
+  {
+   "name": "Ground wire with an M3 ring terminal",
+   "note": "Joins the case to the circuit's ground",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "2 mm hex key",
+  "1.5 mm hex key",
+  "Soft cloth",
+  "Masking tape"
+ ],
+ "before": [
+  {
+   "title": "Get the circuits designed first",
+   "note": "The case matches main board rev C, which is a draft. Have an electronics engineer check it before you order. The firmware, key board, touch sensor and key switches still have to be designed. Each board is nearly 490 mm long, so check the board maker's size limit."
+  },
+  {
+   "title": "Work out the key springs",
+   "note": "The springs that push the keys back up aren't in the model. Without them the keys hang loose, so settle on them together with the key board."
+  },
+  {
+   "title": "Plan the grounding",
+   "note": "The case is bare metal inside its coating, so the circuit needs one solid ground connection to it. Anodizing doesn't conduct, so ask the shop to mask all the threaded holes and one bare patch round the ring terminal's screw."
+  },
+  {
+   "title": "Talk to the machine shop first",
+   "note": "Send the STEP file and ask what they'd change. The case is thin and mostly pocket, so it can warp as it's cut. At {synth_shell.width as length} by {synth_shell.depth as length}, check first that their machine has the travel, and that their anodizer has the tank. They may want to rough it, let it rest, then finish it."
+  },
+  {
+   "title": "Test one of each control",
+   "note": "Buy one potentiometer and one jack. Check the heights and pin layout against the model. The shaft must end 4 mm above the panel."
+  },
+  {
+   "title": "Pick prototype or production",
+   "note": "Milling suits one case or a few, but it's likely to cost far more than a print. To check the size and feel first, open Parts and switch the case and base to SLS nylon. Molds for the plastic parts only pay off for hundreds of units, so switch those to printing too."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "synth_shell.part"
+   ],
+   "steps": [
+    {
+     "title": "Mill the case",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "-z",
+      "+z"
+     ],
+     "note": "From one plate of 6061. Pockets and posts from below, then the top, grooves, name and openings. Pocket corners have a 3 mm radius. The grooves and name need a fine engraving cutter."
+    },
+    {
+     "title": "Drill the round holes",
+     "by": "drill",
+     "with": "machine",
+     "note": "The shaft, jack and light holes in the top."
+    },
+    {
+     "title": "Tap the screw posts",
+     "by": "thread",
+     "note": "M3 in all {synth_screws.count} posts, {8 as length} deep. The drill mustn't break through the top."
+    },
+    {
+     "title": "Break the edges and blast it",
+     "note": "Take the sharpness off every edge, most of all round the keys and the front lip. Then bead blast it for an even matte finish."
+    },
+    {
+     "title": "Anodize it dark gray",
+     "by": "coat",
+     "with": "dip",
+     "note": "Mask the threaded holes and the bare ground patch first."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "synth_base.part"
+   ],
+   "steps": [
+    {
+     "title": "Laser cut the base",
+     "by": "cut",
+     "with": "laser",
+     "note": "From {synth_base.thick as length} sheet. The download has the outline and holes."
+    },
+    {
+     "title": "Countersink the screw holes",
+     "by": "drill",
+     "with": "machine",
+     "note": "The cut file leaves these out. 90 degrees, {6.4 as length} wide, so the heads sit just below the surface."
+    },
+    {
+     "title": "Smooth the edges and anodize it",
+     "by": "coat",
+     "with": "dip",
+     "note": "Dark gray or black. Mask the countersinks, so the screws ground the base to the case."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tray.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the insulating tray",
+     "by": "print",
+     "with": "powder",
+     "note": "SLS nylon from a print service. It keeps the boards' solder joints off the metal base, so don't leave it out."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knob_light.part",
+    "knob_high.part",
+    "knob_low.part"
+   ],
+   "steps": [
+    {
+     "title": "Turn the light knobs",
+     "by": "turn",
+     "from": "-z",
+     "note": "From 6061 bar. The bore is 6.1 mm, to slide onto a 6 mm shaft."
+    },
+    {
+     "title": "Mill the pointer lines",
+     "by": "mill",
+     "with": "machine",
+     "from": "+z",
+     "note": "A slot on each knob, longer and a little wider on the two big ones."
+    },
+    {
+     "title": "Drill in from the side",
+     "by": "drill",
+     "with": "machine",
+     "note": "Through the rim of the big ones, so a hex key can reach the hub."
+    },
+    {
+     "title": "Tap for the set screw",
+     "by": "thread",
+     "note": "M3, through to the bore."
+    },
+    {
+     "title": "Blast and anodize them",
+     "by": "coat",
+     "with": "dip",
+     "note": "Mid-gray anodizing, a clear step lighter than the dark knobs."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knob.part"
+   ],
+   "steps": [
+    {
+     "title": "Mold the dark knobs",
+     "by": "mold",
+     "with": "inject",
+     "note": "Dark gray. The bore pushes onto a 6 mm round shaft. If you print them, test one on a shaft first.",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring_in.part",
+    "ring_out.part"
+   ],
+   "steps": [
+    {
+     "title": "Mold the jack collars",
+     "by": "mold",
+     "with": "inject",
+     "note": "Near-black for inputs, light gray for outputs.",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "white_key.part"
+   ],
+   "steps": [
+    {
+     "title": "Mold the white keys",
+     "by": "mold",
+     "with": "inject",
+     "note": "Eight shapes, since each is notched for the black keys beside it. Sort them as they come out.",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "black_key.part"
+   ],
+   "steps": [
+    {
+     "title": "Mold the black keys",
+     "by": "mold",
+     "with": "inject",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "touch_strip.part"
+   ],
+   "steps": [
+    {
+     "title": "Mold the touch strip",
+     "by": "mold",
+     "with": "inject",
+     "note": "A near-black pad with a wider rim underneath.",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "light.part"
+   ],
+   "steps": [
+    {
+     "title": "Make the light pipes",
+     "by": "mold",
+     "with": "inject",
+     "note": "Clear polycarbonate. Polish both ends so they carry light."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Laser mark the labels",
+   "note": "Do this after anodizing and before anything is fitted. The laser takes the dark coating off, so the letters show light. Try the setting on a scrap first.",
+   "moves": [
+    {
+     "add": "synth_print",
+     "on": "synth_shell",
+     "from": "+z"
+    },
+    {
+     "add": "key_print",
+     "on": "synth_shell",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the small screen",
+   "note": "Push the glass up into the window from inside and glue the corners of its backing to the top. Solder its four pins pointing down, so they reach the socket on the main board when you fit the board.",
+   "moves": [
+    {
+     "add": "screen",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Laser mark the name",
+   "note": "The same way, on the floor of the recessed letters.",
+   "moves": [
+    {
+     "add": "synth_name",
+     "on": "synth_shell",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the dark collars",
+   "note": "These mark the inputs. Use a tiny dot of glue and keep it out of the hole.",
+   "moves": [
+    {
+     "add": "in_rings",
+     "on": "synth_shell",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue on the light collars",
+   "note": "These mark the outputs. Let the glue set before you turn the case over.",
+   "moves": [
+    {
+     "add": "out_rings",
+     "on": "synth_shell",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Hook in the white keys",
+   "note": "Stand the case on its back edge. Lower each key in from the front, tail first, until the tail is under the long ridge. Then lift it so its groove hooks over the ridge. Low C goes at the touch strip's end. Tape them down.",
+   "moves": [
+    {
+     "on": "synth_shell",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "key_c",
+      "key_d",
+      "key_e",
+      "key_f",
+      "key_g",
+      "key_a",
+      "key_b",
+      "key_top"
+     ],
+     "on": "synth_shell",
+     "from": "-y",
+     "slide": [
+      0,
+      -12,
+      -3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Drop in the light pipes",
+   "note": "Lay the case face down on a soft cloth. The collar on each pipe stops it at the right depth.",
+   "moves": [
+    {
+     "on": "synth_shell",
+     "up": "-z"
+    },
+    {
+     "add": "lights",
+     "on": "synth_shell",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Drop in the touch strip",
+   "note": "The strip's rim rests on the inside of the top. It isn't glued: its legs will stand on the board.",
+   "moves": [
+    {
+     "add": "strip",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Set in the black keys",
+   "note": "Hook them over the same ridge, in the gaps. Keep the case face down until the base is on.",
+   "moves": [
+    {
+     "add": "black_keys",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Check the knob controls",
+   "note": "All {pots.count + light_pots.count + cutoff_pots.count} potentiometers are soldered at the board factory. Check that each stands straight, and that no leg sticks out more than 1.5 mm below the board.",
+   "moves": [
+    {
+     "add": [
+      "pots",
+      "light_pots",
+      "cutoff_pots"
+     ],
+     "on": "synth_board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Check the patch jacks",
+   "note": "Same way for all {in_jacks.count + out_jacks.count}, also soldered at the factory: they stand straight, with legs no longer than 1.5 mm below the board.",
+   "moves": [
+    {
+     "add": [
+      "in_jacks",
+      "out_jacks"
+     ],
+     "on": "synth_board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Test both boards on the bench",
+   "note": "Join them with the ribbon cable and try them now, while you can still reach the parts. Unplug them before you go on.",
+   "show": [
+    "synth_board"
+   ]
+  },
+  {
+   "title": "Fit the synth board",
+   "note": "Check that no solder joint or wire can touch the case. The sockets at the back slide into open slots, as the shafts and jacks go through their holes. Don't force it. Then join the ground wire to the case.",
+   "moves": [
+    {
+     "add": "synth_board",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Lay in the key board",
+   "note": "Fit the key springs with it. Lead the ribbon cable under the bar between the synth and the keys, and plug it in before you lower the board. Keep the cable off sharp edges.",
+   "moves": [
+    {
+     "add": "key_board",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Lay in the insulating tray",
+   "note": "Its four tongues close the slots at the back, and its pillars hold up the synth board. It must cover both boards before the metal base goes on.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Close the base",
+   "note": "Check that no wire is pinched. Then take the tape off and press each key to check that it moves.",
+   "moves": [
+    {
+     "add": "synth_base",
+     "on": "synth_shell",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Put in the screws",
+   "note": "Start all {synth_screws.count} by hand, then snug them evenly. Then check with a meter that the base, the case and the circuit's ground are connected, and that no power line touches the case.",
+   "moves": [
+    {
+     "add": "synth_screws",
+     "on": "synth_base",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the feet",
+   "moves": [
+    {
+     "add": "synth_feet",
+     "on": "synth_base",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Push on the dark knobs",
+   "note": "Turn the synth over. Turn each shaft to its middle, then point the line on the knob straight back.",
+   "moves": [
+    {
+     "on": "synth_shell",
+     "up": "+z"
+    },
+    {
+     "add": "knobs",
+     "on": "pots",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Start the set screws in the light knobs",
+   "note": "One in each, on the bench. On the big ones it goes in through the rim. Add a tiny drop of thread locker, and stop before it reaches into the bore.",
+   "moves": [
+    {
+     "add": "light_grubs[0]",
+     "on": "light_knobs[0]",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "light_grubs[1]",
+     "on": "light_knobs[1]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "light_grubs[2]",
+     "on": "light_knobs[2]",
+     "from": [
+      0.866,
+      0.5,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "cutoff_grubs[0]",
+     "on": "high_knob",
+     "from": [
+      -0.8192,
+      0.5736,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "cutoff_grubs[1]",
+     "on": "low_knob",
+     "from": [
+      0.5736,
+      0.8192,
+      0
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide on the light knobs",
+   "note": "The two big ones are the filter cutoffs. The small ones are the two peaks and the volume. Turn each shaft to its middle and point the knob straight back, with a hair of space under it. To tighten a set screw, turn the knob until the screw faces a gap that the hex key fits.",
+   "moves": [
+    {
+     "add": "light_knobs",
+     "on": "light_pots",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "high_knob",
+      "low_knob"
+     ],
+     "on": "cutoff_pots",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Or finish it in natural aluminum",
+   "note": "The silver unit is the same synth with a clear anodized case and dark lettering, shown for comparison and left out of the parts list. Have the lettering printed, since a laser barely shows on clear anodizing.",
+   "moves": [
+    {
+     "add": "natural",
+     "on": "synth_shell",
+     "from": "+z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "key_c",
+  "key_d",
+  "key_e",
+  "key_f",
+  "key_g",
+  "key_a",
+  "key_b",
+  "key_top"
+ ]
+}

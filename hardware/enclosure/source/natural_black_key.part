@@ -1,0 +1,16 @@
+partdown 2
+part "Black key" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "ABS" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#232426"
+  sketch side_plan on yz(-5.25) { side = polygon([[-27.5, 9.5], [53.75, 9.5], [53.75, 15.4], [44.25, 15.4], [44.25, 21.5], [-23.5, 21.5], [-27.5, 17]]) }
+  body = extrude(side_plan, 10.5)
+  sketch groove_plan on yz(-10) { groove = circle(d: 3.4, center: [50, 14]) + rect(3.4, 4, center: [50, 16]) }
+  hinge_groove = cut(groove_plan)
+  sketch hollow_plan on body.bottom { hollow = rect(7.5, 62.5, center: [0, -6.25]) }
+  hollow = cut(hollow_plan, depth: 6)
+  soft_top = fillet(edges(body.top, body.end + body.start), 0.7)
+  frame hinge = place(origin: [0, 50, 14], z: [1, 0, 0], x: [0, 1, 0])
+}

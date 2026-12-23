@@ -1,0 +1,13 @@
+partdown 2
+part "Input collar" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "ABS" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#232426"
+  // A soft collar around each patch point: light sends, dark receives
+  sketch plan on xy { outline = circle(d: 12) - circle(d: 6.1) }
+  collar = extrude(plan, 1.6)
+  top_edge = fillet(edges(collar.top, collar.side(outline.rim)), 0.6)
+  frame seat = place(collar.bottom, at: [0, 0])
+}

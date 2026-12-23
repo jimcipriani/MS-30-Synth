@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MS-30 playable synth</title>
+<meta name="claude:search" content="A playable semi-modular monophonic synthesizer in the browser. Turn 36 knobs, drag cables between 35 patch points, play a 37-key keyboard and a touch strip, and choose from starter sounds. Dark grey panel with light grey lettering and five mid grey knobs and a small waveform screen. Also called a virtual analog synth, softsynth or patchable synth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9d8d4,#1b1b1c);--ink:light-dark(#1d1e20,#ecebe8);--soft:light-dark(#4b4c4f,#b3b3b1);--line:light-dark(#b3b2ad,#3d3d3f);--btn:light-dark(#efeeea,#2a2a2c);--case:#2c2e31;--face:#4a4c4f;--let:#d3d5d8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1500px;margin:auto;padding:14px max(16px,2vw) 48px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,.file{background:var(--btn);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,select:hover,.file:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #e2452c;outline-offset:2px}
+</style></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+h1{font:600 32px/1 "Barlow Semi Condensed",sans-serif;margin:0 14px 0 0}
+#start{background:#e2452c;border-color:#e2452c;color:#fff;font-weight:600}#start.on{background:var(--btn);color:var(--ink);border-color:var(--line)}
+</style>
+<header><h1>MS-30</h1><button id="start">Turn sound on</button>
+<label for="preset" hidden>Sound</label><select id="preset" aria-label="Choose a sound"></select>
+<button id="riff" aria-pressed="false">Play riff</button><button id="latch" aria-pressed="false">Hold note</button>
+<button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="clear">Remove cables</button></header>
+<style>
+#read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;margin-bottom:12px;min-height:64px}
+#rn{font:600 22px/1.15 "Barlow Semi Condensed",sans-serif}#rv{color:var(--soft)}
+#scope{width:100%;height:64px;display:block;border-radius:7px;background:#232426}
+</style>
+<div id="read"><div aria-live="polite"><div id="rn">Play the keys, turn a knob</div><div id="rv">Drag up or down on a knob. Drag between patch points to add a cable.</div></div><canvas id="scope" aria-label="Sound wave"></canvas></div>
+<style>
+#syn{background:var(--case);border-radius:10px;box-shadow:0 1px 0 #525458 inset,0 -2px 0 #2c2d2f inset,0 22px 40px -18px #0009,0 4px 8px #0004;overflow:hidden;display:grid;grid-template-columns:250fr 150fr;touch-action:pan-y}
+#syn svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#keys{grid-column:1/-1}
+svg text{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;fill:var(--let);font-size:2.65px;font-weight:500;text-anchor:middle;pointer-events:none}
+svg .ti{font-weight:600;font-size:3.1px}svg .nm{font-size:7.4px;font-weight:500;letter-spacing:.2px}
+.gr{fill:none;stroke:#141517;stroke-width:.7}.gr2{fill:none;stroke:#46484c;stroke-width:.25}
+.kn,.jk{cursor:grab;touch-action:none;outline:none}.kn:focus-visible .fo,.jk:focus-visible .fo{stroke:#e2452c}.fo{fill:none;stroke:transparent;stroke-width:.8}
+.jk{cursor:crosshair}.jk.hot .fo{stroke:#fff}.led{fill:#5a2a24}.led.on{fill:#ff5a3c}
+.cb{fill:none;stroke-width:2.3;stroke-linecap:round;cursor:pointer}.cs{fill:none;stroke:#0006;stroke-width:3;stroke-linecap:round;pointer-events:none}
+.cw{fill:none;stroke:transparent;stroke-width:6;cursor:pointer}g:hover>.cb{stroke:#fff}
+.wk{fill:#e6e4df;stroke:#77767a;stroke-width:.35;cursor:pointer}.bk{fill:#1d1e20;stroke:#111;stroke-width:.3;cursor:pointer}.wk.dn{fill:#bfbdb8}.bk.dn{fill:#505256}
+#ks{touch-action:none}
+#hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:860px){#syn{grid-template-columns:minmax(0,1fr)}.wide{overflow-x:auto}.wide svg{min-width:620px}}
+@media(max-width:560px){#read{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="syn"><div class="wide"><svg id="kb" viewBox="0 0 250 125" role="group" aria-label="Knobs"></svg></div><div class="wide"><svg id="pb" viewBox="250 0 150 125" role="group" aria-label="Patch points"></svg></div><div id="keys" class="wide"><svg id="ks" viewBox="0 125 400 110" role="group" aria-label="Keyboard and touch strip"></svg></div></div>
+<p id="hint">Computer keys: A to L plays notes, W E T Y U O the black ones, Z and X change octave. Double-click a knob to reset it. Click a cable to remove it. Dark collars are inputs, light ones are outputs.</p>
+<style>
+.low{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 40px;margin-top:34px}
+h2{font:600 23px/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 8px}.low p{margin:0 0 10px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}textarea,#nm{width:100%;background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-size:16px}textarea{height:76px;margin-bottom:8px}#nm{flex:1 1 150px;width:auto;height:44px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:2px solid #e2452c}
+input[type=range]{accent-color:#e2452c;flex:1 1 120px;height:44px}
+</style>
+<section class="low">
+<div><h2>Keep a sound</h2><p>Sounds are saved in this browser only. Copy the code to keep one elsewhere or send it to someone.</p><div class="row"><input id="nm" aria-label="Name for this sound" placeholder="Name for this sound" maxlength="40"><button id="save">Save</button><button id="del">Delete</button></div><p id="msg" role="status" style="margin:8px 0"></p><textarea id="code" aria-label="Sound code" placeholder="Paste a sound code here"></textarea><div class="row"><button id="copy">Copy this sound</button><button id="load">Load code</button></div></div>
+<div><h2>Play something through it</h2><p>The EXT IN section follows the pitch and loudness of an outside sound. Send it a file or the test loop, then patch its outputs. The Follow a guitar sound shows how.</p><div class="row"><button id="loop" aria-pressed="false">Test loop</button><label class="file">Choose an audio file<input type="file" id="file" accept="audio/*"></label><button id="stopx">Stop</button></div></div>
+<div><h2>Riff speed</h2><div class="row"><input type="range" id="bpm" min="50" max="180" value="104" aria-label="Riff speed"><span id="bpmv">104 bpm</span></div><p>The riff keeps notes coming so both hands are free for knobs and cables. It plays from whichever key you last pressed.</p></div>
+<div><h2>How close is it?</h2><p>The controls, internal connections and voltages follow the original owner’s manual. The filters are a 12 dB low pass and a 6 dB high pass that both whistle at high peak. It is a model written from published behaviour and has not been compared with a real unit by ear, so expect the character to differ, most of all with the peaks turned up.</p></div>
+</section>
+</main>
+<script id="dsp">

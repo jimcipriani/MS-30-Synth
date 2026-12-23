@@ -1,0 +1,9 @@
+build/
+build-*/
+render/out/
+hardware/main-board/build/
+node_modules/
+__pycache__/
+*.blend1
+*.kicad_prl
+.DS_Store

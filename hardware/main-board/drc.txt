@@ -1,0 +1,623 @@
+** Drc report for ms30_main_revC.kicad_pcb **
+** Created on 2026-12-23 09:29:45 **
+
+** Found 203 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(520.5000 mm, 118.0000 mm): Footprint R83
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(175.0000 mm, 134.5000 mm): Footprint U_MUX2
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(120.6250 mm, 147.5000 mm): Footprint RV9
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(310.0000 mm, 216.2500 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(406.2500 mm, 143.5200 mm): Footprint J_SQUARE
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(58.1250 mm, 85.0000 mm): Footprint RV1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(486.7500 mm, 103.5000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(531.2500 mm, 174.7700 mm): Footprint J_TOUCH
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 84.5000 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(423.2500 mm, 90.5000 mm): Footprint C29
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(339.3750 mm, 116.2500 mm): Footprint RV21
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(245.6250 mm, 210.0000 mm): Footprint RV30
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(481.2500 mm, 206.0200 mm): Footprint J_PITCH
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(431.2500 mm, 174.7700 mm): Footprint J_SH_OUT
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(506.2500 mm, 81.0200 mm): Footprint J_EXT
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(229.0000 mm, 134.5000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(381.2500 mm, 206.0200 mm): Footprint J_TAP
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(500.2500 mm, 103.0000 mm): Footprint R51
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(269.7500 mm, 91.2500 mm): Footprint C_5V
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 150.0000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 150.0000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 181.2500 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 178.2500 mm): Footprint R43
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(500.2500 mm, 106.0000 mm): Footprint R52
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 150.0000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 181.2500 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(58.1250 mm, 178.7500 mm): Footprint RV10
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(183.1250 mm, 89.0000 mm): Footprint RV36
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(346.8750 mm, 181.2500 mm): Footprint D_LED2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(423.2500 mm, 87.5000 mm): Footprint R66
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 129.7500 mm): Footprint R58
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 212.5000 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(509.5000 mm, 108.2500 mm): Footprint R81
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(321.7500 mm, 96.5000 mm): Footprint R91
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(506.2500 mm, 206.0200 mm): Footprint J_FOLLOW
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 115.7500 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(58.1250 mm, 116.2500 mm): Footprint RV4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(498.2500 mm, 87.5000 mm): Footprint R76
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(504.7500 mm, 103.0000 mm): Footprint R54
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(528.0000 mm, 127.2500 mm): Footprint R88
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(473.2500 mm, 181.2500 mm): Footprint R71
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(151.8750 mm, 116.2500 mm): Footprint RV32
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(519.0000 mm, 106.0000 mm): Footprint R80
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(112.5000 mm, 134.5000 mm): Footprint U_MUX1
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(390.7500 mm, 137.5000 mm): Footprint U_CVIN
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(339.6000 mm, 77.2000 mm): Footprint J_MIDI_IN
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(456.2500 mm, 112.2700 mm): Footprint J_TRIG1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(506.2500 mm, 174.7700 mm): Footprint J_VCA_OUT
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(448.2500 mm, 90.5000 mm): Footprint C30
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(418.7500 mm, 165.5000 mm): Footprint U_OUT1
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(89.3750 mm, 85.0000 mm): Footprint RV2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 90.5000 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(328.0000 mm, 96.0000 mm): Footprint R92
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(450.0000 mm, 196.5000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(406.2500 mm, 174.7700 mm): Footprint J_CLOCK
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(512.0000 mm, 103.0000 mm): Footprint U_HP
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(443.7500 mm, 197.0000 mm): Footprint U_ADC
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(448.2500 mm, 184.2500 mm): Footprint C33
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(349.7500 mm, 132.5000 mm): Footprint U_OUT3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(504.7500 mm, 106.0000 mm): Footprint R55
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(456.2500 mm, 81.0200 mm): Footprint J_LOPASS
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(326.1000 mm, 77.2000 mm): Footprint J_MIDI_OUT
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 209.5000 mm): Footprint R49
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 90.5000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(89.3750 mm, 147.5000 mm): Footprint RV8
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(504.7500 mm, 100.0000 mm): Footprint C36
+[lib_footprint_issues]: The current configuration does not include the library 'Diode_SMD'.
+    Local override; Severity: warning
+    @(325.5000 mm, 102.5000 mm): Footprint D_MIDI
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(130.0000 mm, 210.0000 mm): Footprint R73
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(500.0000 mm, 96.5000 mm): Footprint R86
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(308.1250 mm, 147.5000 mm): Footprint RV23
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(498.2500 mm, 90.5000 mm): Footprint R77
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 121.7500 mm): Footprint R40
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(473.2500 mm, 90.5000 mm): Footprint C31
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(351.5000 mm, 181.2500 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(151.8750 mm, 210.0000 mm): Footprint RV27
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 212.5000 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 87.5000 mm): Footprint R65
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 115.7500 mm): Footprint R39
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(504.7500 mm, 97.0000 mm): Footprint R82
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(523.5000 mm, 107.0000 mm): Footprint R87
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(305.6250 mm, 207.5000 mm): Footprint D_LED3
+[lib_footprint_issues]: The current configuration does not include the library 'Package_DIP'.
+    Local override; Severity: warning
+    @(334.0000 mm, 102.0000 mm): Footprint U_OPTO
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(481.2500 mm, 143.5200 mm): Footprint J_INV2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(437.5000 mm, 199.0000 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(120.6250 mm, 178.7500 mm): Footprint RV12
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(481.2500 mm, 112.2700 mm): Footprint J_NOTE
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(473.2500 mm, 184.2500 mm): Footprint C34
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(537.2500 mm, 158.7500 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 121.7500 mm): Footprint R61
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 124.7500 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(493.7500 mm, 103.0000 mm): Footprint U_CVOUT
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(435.5000 mm, 202.5000 mm): Footprint R63
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 90.5000 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(431.2500 mm, 206.0200 mm): Footprint J_AMP
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 212.5000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_SMD'.
+    Local override; Severity: warning
+    @(299.7500 mm, 84.5000 mm): Footprint U_ESD
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(305.6250 mm, 216.2500 mm): Footprint D_LED4
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(276.8750 mm, 178.7500 mm): Footprint RV25
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(512.0000 mm, 97.0000 mm): Footprint C35
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    Local override; Severity: warning
+    @(115.1900 mm, 203.0000 mm): Footprint J_OLED
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(342.0000 mm, 102.0000 mm): Footprint R94
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(214.3750 mm, 210.0000 mm): Footprint RV29
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(393.5000 mm, 95.5000 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 212.5000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 142.7500 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(406.2500 mm, 112.2700 mm): Footprint J_CV2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(437.7500 mm, 196.0000 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 178.2500 mm): Footprint R41
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(381.2500 mm, 112.2700 mm): Footprint J_CV12
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 84.5000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(377.0000 mm, 140.0000 mm): Footprint C38
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(89.3750 mm, 178.7500 mm): Footprint RV11
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(495.5000 mm, 116.2500 mm): Footprint C_HPA
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(537.2500 mm, 190.0000 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(535.7500 mm, 202.5000 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(276.8750 mm, 85.0000 mm): Footprint RV17
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(276.8750 mm, 116.2500 mm): Footprint RV19
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(346.8750 mm, 87.5000 mm): Footprint D_LED1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(373.0000 mm, 87.0000 mm): Footprint R64
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(151.8750 mm, 147.5000 mm): Footprint RV13
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 184.2500 mm): Footprint R44
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 121.7500 mm): Footprint R34
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(130.0000 mm, 205.0000 mm): Footprint R72
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(308.1250 mm, 178.7500 mm): Footprint RV26
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(308.1250 mm, 85.0000 mm): Footprint RV18
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 215.5000 mm): Footprint R50
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(293.0000 mm, 88.0000 mm): Footprint R89
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(339.3750 mm, 147.5000 mm): Footprint RV24
+[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
+    Local override; Severity: warning
+    @(293.5000 mm, 84.0000 mm): Footprint F_USB
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 150.0000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(120.6250 mm, 116.2500 mm): Footprint RV6
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 118.7500 mm): Footprint R56
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 212.5000 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(434.0000 mm, 196.0000 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(431.2500 mm, 112.2700 mm): Footprint J_TRIG
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 212.5000 mm): Footprint R74
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 90.5000 mm): Footprint R32
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(310.0000 mm, 207.5000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(336.0000 mm, 95.0000 mm): Footprint R93
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(381.2500 mm, 143.5200 mm): Footprint J_TRI
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(381.2500 mm, 174.7700 mm): Footprint J_SH_IN
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(418.5000 mm, 158.0000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 90.5000 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(343.2500 mm, 128.0000 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(531.2500 mm, 143.5200 mm): Footprint J_WHITE
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(443.7500 mm, 134.5000 mm): Footprint U_IN2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(450.0000 mm, 193.7500 mm): Footprint C23
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(304.2500 mm, 89.2500 mm): Footprint R90
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(238.0000 mm, 132.0000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 178.2500 mm): Footprint R47
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(519.0000 mm, 103.0000 mm): Footprint R79
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(384.7500 mm, 131.5000 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(520.0000 mm, 126.7500 mm): Footprint C_HPB
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(443.5000 mm, 127.0000 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(456.2500 mm, 174.7700 mm): Footprint J_VCA_IN
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(531.2500 mm, 112.2700 mm): Footprint J_PHONES
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(383.7500 mm, 135.0000 mm): Footprint R62
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(493.7500 mm, 165.5000 mm): Footprint U_OUT2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(523.5000 mm, 90.0000 mm): Footprint R78
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(339.3750 mm, 210.0000 mm): Footprint RV34
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(112.5000 mm, 124.5000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 150.0000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(464.2500 mm, 178.2500 mm): Footprint R45
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(89.3750 mm, 116.2500 mm): Footprint RV5
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(500.2500 mm, 100.0000 mm): Footprint R53
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(183.1250 mm, 210.0000 mm): Footprint RV28
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(448.2500 mm, 181.2500 mm): Footprint R70
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 215.5000 mm): Footprint R75
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_USB'.
+    Local override; Severity: warning
+    @(300.0000 mm, 76.8750 mm): Footprint J_USB
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(489.2500 mm, 184.2500 mm): Footprint R48
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 115.7500 mm): Footprint R35
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 115.7500 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(381.2500 mm, 81.0200 mm): Footprint J_MOD
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(373.2500 mm, 181.2500 mm): Footprint R69
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(514.2500 mm, 84.5000 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(183.1250 mm, 147.5000 mm): Footprint RV15
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(383.7500 mm, 138.0000 mm): Footprint R59
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(431.2500 mm, 81.0200 mm): Footprint J_HIPASS
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(406.2500 mm, 206.0200 mm): Footprint J_EXT_IN
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(389.2500 mm, 184.2500 mm): Footprint R42
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(481.2500 mm, 81.0200 mm): Footprint J_GAIN
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 90.5000 mm): Footprint R26
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 121.7500 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(276.8750 mm, 210.0000 mm): Footprint RV31
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(368.0000 mm, 86.5000 mm): Footprint C27
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(531.2500 mm, 81.0200 mm): Footprint J_OUT
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(493.7500 mm, 97.0000 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_FFC-FPC'.
+    Local override; Severity: warning
+    @(237.5000 mm, 197.0000 mm): Footprint J_KEYS
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(439.2500 mm, 121.7500 mm): Footprint R38
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(151.8750 mm, 89.0000 mm): Footprint RV35
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(473.2500 mm, 87.5000 mm): Footprint R68
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(393.7500 mm, 131.5000 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(334.0000 mm, 109.0000 mm): Footprint C39
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(481.2500 mm, 174.7700 mm): Footprint J_VCA_CV
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(398.2500 mm, 90.5000 mm): Footprint C28
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(414.2500 mm, 150.0000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(393.7500 mm, 103.0000 mm): Footprint U_IN1
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(406.2500 mm, 81.0200 mm): Footprint J_FM
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_Audio'.
+    Local override; Severity: warning
+    @(456.2500 mm, 143.5200 mm): Footprint J_INV1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(309.0000 mm, 75.3750 mm): Line on Edge.Cuts
+    @(337.3800 mm, 75.8800 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(309.0000 mm, 75.3750 mm): Line on Edge.Cuts
+    @(343.6200 mm, 71.8800 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(309.0000 mm, 75.3750 mm): Line on Edge.Cuts
+    @(323.8800 mm, 75.8800 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(309.0000 mm, 75.3750 mm): Line on Edge.Cuts
+    @(330.1200 mm, 71.8800 mm): Line on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

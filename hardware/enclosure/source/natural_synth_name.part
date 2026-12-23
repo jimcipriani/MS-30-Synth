@@ -1,0 +1,12 @@
+partdown 2
+part "Name" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Clear anodized aluminum" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#232426"
+  // The laser also takes the anodizing off the floor of the recessed name
+  sketch name_plan on xy(17.4) { name = text("MS-30", height: 6.5, font: sans, at: [-221.5, -65.75], align: center) }
+  name = extrude(name_plan, 0.02)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

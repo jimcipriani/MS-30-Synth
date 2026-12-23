@@ -1,0 +1,25 @@
+partdown 2
+part "Touch strip" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "ABS" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#232426"
+  // why: plastic, since touch sensing can't work through metal
+  // why: the user asked for a flat, upright, inset touch pad in place of the wheel
+  // Sits 0.8 below the surface, so a finger finds its edges
+  sketch pad_plan on xy(14) { pad = rect(27.5, 96.25, center: [-222.5, 0.625], corner: 4.8) }
+  pad = extrude(pad_plan, 3.2)
+  // Wider underneath, so it can't come out through the opening
+  sketch rim_plan on xy(14) { rim = rect(31.5, 100.25, center: [-222.5, 0.625], corner: 6) }
+  rim = extrude(rim_plan, 1.8)
+  // Legs that stand on the circuit board and carry the finger's push
+  // rough: the touch sensor and its wiring aren't designed
+  sketch leg_plan on xy(5.1) { legs = repeat(rect(20, 3, center: [-222.5, 0.625]), at: [[0, -37.5], [0, 0], [0, 37.5]]) }
+  legs = extrude(leg_plan, 8.9)
+  // A fine notch marks the middle, for no bend
+  sketch notch_plan on pad.top { notch = rect(11, 0.9, center: [-222.5, 0.625]) }
+  notch = cut(notch_plan, depth: 0.3)
+  color notch.floor "#cfd1d3"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

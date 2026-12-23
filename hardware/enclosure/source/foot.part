@@ -1,0 +1,10 @@
+partdown 2
+part "Rubber foot" {
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#5a5a5a"
+  bought
+  designation "Adhesive rubber foot, 12 x 2 mm"
+  sketch plan on xy { outline = circle(d: 12) }
+  pad = extrude(plan, 2)
+  frame seat = place(pad.top, at: [0, 0])
+}

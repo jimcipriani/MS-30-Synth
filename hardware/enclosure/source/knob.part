@@ -1,0 +1,20 @@
+partdown 2
+part "Knob" {
+  material "ABS"
+  color "#3a3b3e"
+  made by injection_mold
+  or made by print, material "PLA"
+  param d: length = 12.5 in 11..20 "Diameter"
+  param h: length = 6.1 in 5.8..14 "Height"
+  // A plain cylinder, floating just above the panel
+  sketch plan on xy { outline = circle(d: d) }
+  body = extrude(plan, h)
+  top_edge = fillet(edges(body.top, body.sides), 0.7)
+  // Pushes onto the pot's shaft
+  bore = hole(body.bottom, at: [0, 0], d: 6.1, depth: 4.9)
+  // Shows where it points
+  sketch pointer_plan on body.top { line = rect(1.2, d / 2 - 1, center: [0, d / 4 + 0.5], corner: 0.55) }
+  pointer = cut(pointer_plan, depth: 0.5)
+  color pointer.floor "#cfd1d3"
+  frame seat = place(origin: [0, 0, -0.6], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+import fs from 'fs';const S=new Function(fs.readFileSync(new URL('../dsp.js',import.meta.url),'utf8')+';return{Synth,P,IN,OUT}')();
+const sr=48000;const base={w1:1/3,o1:2/3,o2:1/3,pt2:.5,tune:.5,m1:1,lp:1,e2s:1,e2r:.3,rate:.5,shape:.5,xAdj:.5,xHi:1,vol:.7};
+function run(k,o={}){const s=new S.Synth(sr);const p=S.P.map(n=>({...base,...k})[n]||0);const c=S.IN.map(i=>o.c&&o.c[i]?S.OUT.indexOf(o.c[i]):-1);s.msg({p,jump:1,c,note:o.note??12,key:o.key??1,x:o.x});const N=sr*(o.sec||1),b=new Float32Array(N);const tr=[];for(let i=0;i<N;i+=128){if(o.off&&i>o.off*sr)s.msg({key:0});s.process(b.subarray(i,Math.min(N,i+128)),Math.min(128,N-i));if(o.w)tr.push(s.O[S.OUT.indexOf(o.w)])}return{b,s,tr}}
+const rms=b=>Math.sqrt(b.reduce((a,x)=>a+x*x,0)/b.length),mag=(b,f)=>{let r=0,i=0;for(let n=0;n<b.length;n++){const w=.5-.5*Math.cos(6.2832*n/b.length);r+=b[n]*w*Math.cos(6.283185*f*n/sr);i+=b[n]*w*Math.sin(6.283185*f*n/sr)}return Math.hypot(r,i)*4/b.length};
+const zc=b=>{let c=0;for(let i=1;i<b.length;i++)if(b[i-1]<0&&b[i]>=0)c++;return c/b.length*sr};
+let t=performance.now();let r=run({});console.log('saw note12 fundamentals', [100,130.81,261.63].map(f=>mag(r.b.subarray(sr/2),f).toFixed(3)),'rms',rms(r.b).toFixed(3),'ms per s audio',(performance.now()-t).toFixed());
+// low-pass slope
+for(const lp of [.3,.5,.7]){const f=40*2**(lp*8.7);const n=run({w1:1,lp,vol:.3});const h=x=>{let a=0;for(let k=-6;k<=6;k++)a+=mag(n.b.subarray(sr/4),x*(1+k*.01))**2;return 10*Math.log10(a)};console.log('LP',f.toFixed(),'Hz: f/4',h(f/4).toFixed(1),'2f',h(2*f).toFixed(1),'4f',h(4*f).toFixed(1),'8f',h(8*f).toFixed(1))}
+for(const hp of [.5,.7]){const f=30*2**(hp*8.6);const n=run({w1:1,hp,vol:.3});const h=x=>{let a=0;for(let k=-6;k<=6;k++)a+=mag(n.b.subarray(sr/4),x*(1+k*.01))**2;return 10*Math.log10(a)};console.log('HP',f.toFixed(),'Hz: f/8',h(f/8).toFixed(1),'f/4',h(f/4).toFixed(1),'f/2',h(f/2).toFixed(1),'4f',h(4*f).toFixed(1))}
+for(const q of [.7,.8,.86,.9,1]){const s=run({m1:.02,w1:1,lp:.5,lpQ:q});console.log('self osc LP q',q,'rms',rms(s.b.subarray(sr/2)).toFixed(3),'Hz',zc(s.b.subarray(sr/2)).toFixed(),'want',(40*2**4.35).toFixed());}
+{const s=run({m1:.02,w1:1,hp:.6,hpQ:1});console.log('self osc HP rms',rms(s.b.subarray(sr/2)).toFixed(3),zc(s.b.subarray(sr/2)).toFixed(),(30*2**5.16).toFixed())}
+{const s=run({w1:1/3},{c:{SHIN:'WHITE',CLOCK:'SQUARE'},w:'SHOUT',sec:3});console.log('S+H values',new Set(s.tr.map(x=>x.toFixed(2))).size)}
+{const x=new Float32Array(sr).map((_,i)=>.3*Math.sin(6.283185*220*i/sr));const s=run({xLev:.4,xThr:.2},{x,sec:2});console.log('ESP pitch V',s.s.O[17].toFixed(3),'want',(220/65.406).toFixed(3),'follow',s.s.O[18].toFixed(2),'pulse',s.s.O[19])}
+{const s=run({e2a:.3,e2d:.4,e2s:.5,e2r:.4,e2h:.3},{off:.5,sec:2,w:'INV2'});console.log('EG2',s.tr.filter((_,i)=>i%40==0).map(x=>(-x).toFixed(1)).join(' '))}
+// fuzz every knob and random patches
+let bad=0,mx=0;for(let k=0;k<250;k++){const kn={};S.P.forEach(n=>kn[n]=Math.random()<.2?1:Math.random());const c={};S.IN.forEach(i=>{if(Math.random()<.4)c[i]=S.OUT[Math.random()*20|0]});const s=run(kn,{c,sec:.4,note:Math.random()*36});for(const v of s.b){if(!isFinite(v))bad++;mx=Math.max(mx,Math.abs(v))}for(const v of s.s.O)if(!isFinite(v))bad++}console.log('fuzz bad',bad,'max',mx.toFixed(2));

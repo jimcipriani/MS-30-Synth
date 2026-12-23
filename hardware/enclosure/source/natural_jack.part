@@ -1,0 +1,15 @@
+partdown 2
+part "Patch jack" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Nylon and brass" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#565656"
+  sketch can_plan on xy(-11) { outline = rect(9, 10.5, corner: 0.4) }
+  can = extrude(can_plan, 8.8)
+  sketch barrel_plan on can.top { barrel = circle(d: 6) }
+  barrel = extrude(barrel_plan, 3.5)
+  // Where the plug goes
+  socket = hole(barrel.end, at: [0, 0], d: 3.6, depth: 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

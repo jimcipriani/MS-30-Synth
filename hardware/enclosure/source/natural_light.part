@@ -1,0 +1,13 @@
+partdown 2
+part "Light pipe" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Polycarbonate" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#ffffff"
+  sketch pipe_plan on xy(-9) { pipe = circle(d: 2.8) }
+  pipe = extrude(pipe_plan, 9.3)
+  sketch collar_plan on xy(-4) { collar = circle(d: 4) }
+  collar = extrude(collar_plan, 1.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

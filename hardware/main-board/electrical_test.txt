@@ -1,0 +1,33 @@
+PASS knob reader U_MUX1 control and power 
+PASS knob reader U_MUX2 control and power 
+PASS knob reader U_MUX3 control and power 
+PASS all 36 knobs reach a unique channel 
+PASS 595 pair clock/latch/enable 
+PASS 165 pair load/clock/enable 
+PASS nothing patched reads all low 
+PASS 240 patch combinations detected on the right input weakest high 2.92 V (needs 2.31), strongest false 0.00 V
+PASS NOTE and GATE high reach every input weakest 4.09 V
+PASS one output into three inputs at once 2.80 V
+PASS 12 V on any input jack: chip pin current under 2 mA 0.12 mA
+PASS 12 V wrongly fed into an output jack under 20 mA 3.7 mA
+PASS EXT_IN with 5 V peak stays within the Daisy's 1.8 V 0.71 V
+PASS EXT_IN with 12 V peak stays within the Daisy's 1.8 V 1.70 V
+PASS EXT with 5 V peak stays within the Daisy's 1.8 V 0.71 V
+PASS EXT with 12 V peak stays within the Daisy's 1.8 V 1.70 V
+PASS converter SPI on the Daisy's SPI1 pins 
+PASS converter power, reference and reset 
+PASS each of 8 inputs on its own converter channel 
+PASS unplugged inputs are held at 0 V by the jack switch 
+PASS converter reads an outside +/-5 and +/-10 V within 2 percent worst 1.14 percent (1k source)
+PASS CV12 at 8 V stays under 3.3 V at the Daisy 3.21 V
+PASS CV2 at 8 V stays under 3.3 V at the Daisy 3.21 V
+PASS screen on the Daisy's I2C pins 12/13 with pull-ups 
+PASS both pitch inputs go through buffers to the Daisy 
+PASS third shift register drives 4 lights 
+PASS no two Daisy signal pins share a net 
+PASS USB data to Daisy 36/37 
+PASS USB-C 5.1k on each CC 
+PASS Daisy grounds and power 
+PASS Daisy MIDI 
+PASS MIDI input current over 1.6 mA with a 3.3 V sender 8.0 mA
+FAILURES: 0

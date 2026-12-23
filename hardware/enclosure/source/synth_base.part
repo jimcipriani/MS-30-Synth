@@ -1,0 +1,28 @@
+partdown 2
+part "Base" {
+  material "6061-T6"
+  color "#3a3b3e"
+  made by laser then drill then coat as "Laser cut and anodized"
+  or made by waterjet
+  or made by print(process: "SLS"), material "PA12"
+  param thick: length = 2.5 "Thickness"
+  // One flat plate under the synth and the keyboard, set in a little all round
+  sketch plan on xy { outline = rect(499, 293.15, center: [0, -68.75], corner: 2.6) }
+  plate = extrude(plan, thick)
+  // Sunk, so the screw heads can't scratch a desk
+  screw_holes = hole(plate.bottom, at: [[-218.75, -46.875], [-156.25, 15.625], [-187.5, 46.875], [0, -46.875], [0, 46.875], [62.5, 0], [168.75, -46.875], [168.75, 46.875], [237.5, -15.625], [237.5, 15.625], [-218.75, 86.875], [-62.5, 86.875], [62.5, 86.875], [218.75, 86.875], [-235, 203.125], [-65.6875, 203.125], [52.0625, 203.125], [209.0625, 203.125]], d: 3.4, countersink_d: 6.4)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(screw_holes, at: plate.bottom)
+  frame foot_0 = place(origin: [-232.5, -61.25, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_1 = place(origin: [-232.5, 61.25, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_2 = place(origin: [232.5, -61.25, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_3 = place(origin: [232.5, 61.25, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_4 = place(origin: [46.875, -62.5, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_5 = place(origin: [46.875, 62.5, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_6 = place(origin: [-109.375, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_7 = place(origin: [143.75, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_8 = place(origin: [-200, -104.375, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_9 = place(origin: [-200, -189.375, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_10 = place(origin: [200, -104.375, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_11 = place(origin: [200, -189.375, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,158 @@
+partdown 2
+part "Case" {
+  // why: a display copy of the same synth in another finish. It has no weight or price, so that nothing is counted twice
+  material "Clear anodized aluminum" (density: 0.0000001 g/mm3)
+  bought
+  designation ""
+  color "#c8cbcf"
+
+  param width: length = 500 "Width"
+  param depth: length = 293.75 "Depth"
+  param height: length = 15.5 "Height of the shell"
+  param wall: length = 2 "Wall and top thickness"
+  param line_depth: length = 0.5 in 0.2..0.9 "Depth of the recessed lines"
+
+  // The whole case, synth and keyboard in one piece, before it is hollowed
+  sketch slab_plan on xy(2.5) { outline = rect(width, depth, center: [0, 78.125 - depth / 2], corner: 3) }
+  slab = extrude(slab_plan, height)
+  // A small crisp radius round the top
+  top_edge = fillet(edges(slab.top, slab.sides), 0.6)
+  // Room for the synth board, milled from below. The islands left standing take the base screws, or rest on the base
+  // why: every pocket corner has a 3 radius and every gap is over 4 wide, so ordinary cutters reach
+  sketch synth_pocket_plan on xy(18 - wall) { pocket = rect(width - 2 * wall, 151.125, center: [0, 0.5625], corner: 3) - repeat(circle(d: 6.4), at: [[-218.75, 46.875], [-156.25, -15.625], [-187.5, -46.875], [0, 46.875], [0, -46.875], [62.5, 0], [168.75, 46.875], [168.75, -46.875], [237.5, 15.625], [237.5, -15.625]]) - repeat(circle(d: 6.4), at: [[-93.75, 15.625], [-93.75, -46.875], [118.75, 15.625], [118.75, -46.875]]) }
+  synth_pocket = cut(synth_pocket_plan, depth: 13.5)
+  // Room under the touch strip
+  sketch touch_pocket_plan on xy(18 - wall) { pocket = rect(51.5, 123, center: [-222.25, -152.125], corner: 3) - circle(d: 6, center: [-235, -203.125]) }
+  touch_pocket = cut(touch_pocket_plan, depth: 13.5)
+  // Room for the keys
+  sketch keys_pocket_plan on xy(18 - wall) { pocket = rect(433.25, 123, center: [22.625, -152.125], corner: 3) }
+  keys_pocket = cut(keys_pocket_plan, depth: 13.5)
+  // A wider step for the key board and its tray
+  sketch board_step_plan on xy(5.5) { step = rect(width - 2 * wall, 123, center: [0, -152.125], corner: 3) - circle(d: 6, center: [-235, -203.125]) }
+  board_step = cut(board_step_plan, depth: 3)
+  // Thins the bar between the synth and the keys to a beam, so the cable between the two boards runs below it
+  sketch cable_way_plan on xy(12.5) { way = rect(width - 2 * wall, 30, center: [0, -82.5], corner: 3) - repeat(circle(d: 6), at: [[-218.75, -86.875], [-62.5, -86.875], [62.5, -86.875], [218.75, -86.875]]) }
+  cable_way = cut(cable_way_plan, depth: 10)
+  // The grid between the sections, and block outlines round the patch points
+  sketch block_lines on slab.top {
+    n0 = rect(1, 157.375, center: [-156.25, 0.5])
+    n1 = rect(1, 126.5, center: [-93.75, 15.9375])
+    filter_line = rect(1, 126.5, center: [-125, 15.9375])
+    n2 = rect(1, 126.5, center: [-31.25, 15.9375])
+    n3 = rect(1, 157.375, center: [62.5, 0.5])
+    n4 = rect(313.875, 1, center: [-94, -46.875])
+    n5 = rect(95.125, 1, center: [-203.375, 46.875])
+    n6 = rect(95.125, 1, center: [-203.375, 15.625])
+    n7 = rect(63.875, 1, center: [-219, -15.625])
+    n8 = rect(1, 32.125, center: [-187.5, 0])
+    n9 = rect(94.625, 1, center: [15.625, 46.875])
+    n10 = rect(94.625, 1, center: [15.625, 15.625])
+    n11 = rect(1, 31.75, center: [0, -62.3125])
+    n12 = rect(1, 31.75, center: [31.25, -62.3125])
+    seam = rect(501.75, 1, center: [0, -78.125])
+    n13 = rect(44.25, 27, center: [93.75, 2.5], corner: 3.125) - rect(42.25, 25, center: [93.75, 2.5], corner: 2.25)
+    n14 = rect(69.25, 27, center: [156.25, 2.5], corner: 3.125) - rect(67.25, 25, center: [156.25, 2.5], corner: 2.25)
+    n15 = rect(44.25, 27, center: [218.75, 2.5], corner: 3.125) - rect(42.25, 25, center: [218.75, 2.5], corner: 2.25)
+    n16 = rect(69.25, 27, center: [106.25, -28.75], corner: 3.125) - rect(67.25, 25, center: [106.25, -28.75], corner: 2.25)
+    n17 = rect(69.25, 27, center: [181.25, -28.75], corner: 3.125) - rect(67.25, 25, center: [181.25, -28.75], corner: 2.25)
+    n18 = rect(144.25, 27, center: [168.75, -60], corner: 3.125) - rect(142.25, 25, center: [168.75, -60], corner: 2.25)
+  }
+  outlines = cut(block_lines, depth: line_depth)
+  color outlines.floor "#8f9296"
+  // The flat top, as a place to drill
+  frame top_face = place(origin: [0, 0, 18], z: [0, 0, 1], x: [1, 0, 0])
+  // Shaft holes for the dark knobs
+  knob_holes = hole(top_face, at: [[-234.375, 62.5], [-203.125, 62.5], [-171.875, 62.5], [-234.375, 31.25], [-203.125, 31.25], [-171.875, 31.25], [-234.375, 0], [-203.125, 0], [-171.875, 0], [-234.375, -31.25], [-203.125, -31.25], [-171.875, -31.25], [-140.625, 0], [-140.625, -31.25], [-109.375, 0], [-109.375, -31.25], [-15.625, 62.5], [15.625, 62.5], [-15.625, 31.25], [15.625, 31.25], [46.875, 31.25], [-15.625, 0], [15.625, 0], [46.875, 0], [-15.625, -31.25], [15.625, -31.25], [-140.625, -62.5], [-109.375, -62.5], [-78.125, -62.5], [-46.875, -62.5], [-15.625, -62.5]], d: 7.2, depth: 2.4)
+  // Shaft holes for the light knobs: both peaks and the volume
+  light_knob_holes = hole(top_face, at: [[-140.625, 31.25], [-109.375, 31.25], [46.875, -62.5]], d: 7.2, depth: 2.4)
+  // One large knob for each filter's cutoff
+  cutoff_holes = hole(top_face, at: [[-140.625, 58.5], [-109.375, 58.5]], d: 7.2, depth: 2.4)
+  // Patch points that take a signal in
+  jack_ins = hole(top_face, at: [[81.25, 62.5], [106.25, 62.5], [131.25, 62.5], [156.25, 62.5], [181.25, 62.5], [206.25, 62.5], [81.25, 31.25], [106.25, 31.25], [131.25, 31.25], [156.25, 31.25], [81.25, -31.25], [106.25, -31.25], [156.25, -31.25], [181.25, -31.25], [106.25, -62.5]], d: 6.2, depth: 2.4)
+  // Patch points that send a signal out
+  jack_outs = hole(top_face, at: [[231.25, 62.5], [181.25, 31.25], [206.25, 31.25], [231.25, 31.25], [81.25, 0], [106.25, 0], [131.25, 0], [156.25, 0], [181.25, 0], [206.25, 0], [231.25, 0], [131.25, -31.25], [206.25, -31.25], [231.25, -31.25], [81.25, -62.5], [131.25, -62.5], [156.25, -62.5], [181.25, -62.5], [206.25, -62.5], [231.25, -62.5]], d: 6.2, depth: 2.4)
+  // Lights: LFO rate, gate, input peak, input gate
+  light_holes = hole(top_face, at: [[46.875, 62.5], [46.875, -31.25], [5.625, -57.5], [5.625, -66.25]], d: 3, depth: 2.4)
+  // USB-C, two MIDI jacks and the power switch, at the back. The USB opening lets the body of the cable's plug in
+  // why: open at the bottom, so the board with its sockets can slide straight up into the shell
+  sketch port_plan on slab.back { ports = rect(13, 10, center: [0, 7.3], corner: [0, 0, 1.8, 1.8]) + slot(from: [-27, 1], to: [-27, 10], width: 6.3) + slot(from: [-40.5, 1], to: [-40.5, 10], width: 6.3) + rect(8, 9, center: [25, 6.8], corner: [0, 0, 1.8, 1.8]) }
+  port_openings = cut(port_plan, depth: 2.6)
+  // The name, milled into the top
+  sketch name_plan on slab.top { name = text("MS-30", height: 6.5, font: sans, at: [-221.5, -65.75], align: center) }
+  name = cut(name_plan, depth: line_depth + 0.1)
+  // Window for the small screen, beside the name
+  sketch screen_plan on slab.top { window = rect(32, 17, center: [-181, -62.5], corner: 1.5) }
+  screen_window = cut(screen_plan, depth: 2.6)
+  // The flat underside, as a place to drill
+  frame under_face = place(origin: [0, 0, 2.5], z: [0, 0, -1], x: [1, 0, 0])
+  // Tapped for the base screws
+  screw_holes = hole(under_face, at: [[-218.75, -46.875], [-156.25, 15.625], [-187.5, 46.875], [0, -46.875], [0, 46.875], [62.5, 0], [168.75, -46.875], [168.75, 46.875], [237.5, -15.625], [237.5, 15.625]], thread: "M3", depth: 8)
+  // Opening for the keys, which run out to the front edge
+  sketch key_plan on slab.top { opening = rect(433.25, 125, center: [22.625, -164.375], corner: [0, 0, 1.5, 1.5]) }
+  key_opening = cut(key_plan, depth: 12.2)
+  // The keys rock on this rounded ridge, all along the back
+  // why: it stops 4 short of both end walls, so a cutter can pass round its ends
+  sketch ridge_plan on yz(-190) { ridge = rect(3, 2.6, center: [-96.875, 15.3]) + circle(d: 3, center: [-96.875, 14]) }
+  ridge = extrude(ridge_plan, 425.25)
+  // Front screw posts. They stand inside hollow keys, joined to the front wall by a low web of the same width
+  sketch low_plan on xy(2.5) { posts = repeat(circle(d: 6), at: [[-65.6875, -203.125], [52.0625, -203.125], [209.0625, -203.125]]) }
+  low_posts = extrude(low_plan, 9)
+  sketch web_plan on xy(2.5) { webs = repeat(rect(6, 11.25), at: [[-65.6875, -208.75], [52.0625, -208.75], [209.0625, -208.75]]) }
+  low_webs = extrude(web_plan, 2.8)
+  // Rounded where a cutter has to turn
+  web_roots = fillet(edges(low_webs, vertical, concave), 2.2)
+  // Opening for the touch strip, which sits just below the surface
+  sketch strip_plan on slab.top { opening = rect(27.9, 96.65, center: [-222.5, -146.25], corner: 5) }
+  strip_opening = cut(strip_plan, depth: 2.5)
+  // Takes the sharpness off the edges that fingers brush
+  soft_edges = chamfer(edges(slab.top, key_opening.walls), 0.3)
+  soft_strip = chamfer(edges(slab.top, strip_opening.walls), 0.3)
+  // Tapped for the base screws
+  key_screw_holes = hole(under_face, at: [[-218.75, 86.875], [-62.5, 86.875], [62.5, 86.875], [218.75, 86.875], [-235, 203.125], [-65.6875, 203.125], [52.0625, 203.125], [209.0625, 203.125]], thread: "M3", depth: 8)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_seats = axis(knob_holes, at: slab.top)
+  frame light_knob_seats = axis(light_knob_holes, at: slab.top)
+  frame cutoff_seats = axis(cutoff_holes, at: slab.top)
+  frame in_seats = axis(jack_ins, at: slab.top)
+  frame out_seats = axis(jack_outs, at: slab.top)
+  frame light_seats = axis(light_holes, at: slab.top)
+  frame screen_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_origin = place(origin: [0, -146.875, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame white_0 = place(origin: [-183.4375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_1 = place(origin: [-163.8125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_2 = place(origin: [-144.1875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_3 = place(origin: [-124.5625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_4 = place(origin: [-104.9375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_5 = place(origin: [-85.3125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_6 = place(origin: [-65.6875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_7 = place(origin: [-46.0625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_8 = place(origin: [-26.4375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_9 = place(origin: [-6.8125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_10 = place(origin: [12.8125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_11 = place(origin: [32.4375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_12 = place(origin: [52.0625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_13 = place(origin: [71.6875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_14 = place(origin: [91.3125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_15 = place(origin: [110.9375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_16 = place(origin: [130.5625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_17 = place(origin: [150.1875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_18 = place(origin: [169.8125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_19 = place(origin: [189.4375, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_20 = place(origin: [209.0625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame white_21 = place(origin: [228.6875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_0 = place(origin: [-175.125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_1 = place(origin: [-152.5, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_2 = place(origin: [-116.75, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_3 = place(origin: [-95.125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_4 = place(origin: [-73.5, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_5 = place(origin: [-37.75, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_6 = place(origin: [-15.125, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_7 = place(origin: [20.625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_8 = place(origin: [42.25, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_9 = place(origin: [63.875, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_10 = place(origin: [99.625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_11 = place(origin: [122.25, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_12 = place(origin: [158, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_13 = place(origin: [179.625, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+  frame black_14 = place(origin: [201.25, -96.875, 14], z: [1, 0, 0], x: [0, 1, 0])
+}

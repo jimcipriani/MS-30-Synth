@@ -1,0 +1,10 @@
+partdown 2
+part "Name" {
+  material "Bare aluminum" (density: 0.0027 g/mm3)
+  color "#cfd1d3"
+  made by "laser marking"
+  // The laser also takes the anodizing off the floor of the recessed name
+  sketch name_plan on xy(17.4) { name = text("MS-30", height: 6.5, font: sans, at: [-221.5, -65.75], align: center) }
+  name = extrude(name_plan, 0.02)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

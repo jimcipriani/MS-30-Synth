@@ -1,0 +1,12 @@
+partdown 2
+part "Input collar" {
+  material "ABS"
+  color "#2c2d2f"
+  made by injection_mold
+  or made by print, material "PLA"
+  // A soft collar around each patch point: light sends, dark receives
+  sketch plan on xy { outline = circle(d: 12) - circle(d: 6.1) }
+  collar = extrude(plan, 1.6)
+  top_edge = fillet(edges(collar.top, collar.side(outline.rim)), 0.6)
+  frame seat = place(collar.bottom, at: [0, 0])
+}
