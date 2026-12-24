@@ -1,8 +1,8 @@
-# MS-30
+# MS-30 Synth
 
 An open source, semi-modular, monophonic synthesizer: a plugin, a browser version, and a draft design for building it in hardware.
 
-![MS-30 panel, top view (3D render)](docs/images/panel-top.jpg)
+![MS-30 Synth panel, top view (3D render)](docs/images/panel-top.jpg)
 
 36 knobs, 35 patch points (15 inputs, 20 outputs), 37 keys, a touch strip and a small screen.
 
@@ -10,7 +10,7 @@ An open source, semi-modular, monophonic synthesizer: a plugin, a browser versio
 
 | Part | Folder | State |
 |---|---|---|
-| Plugin (VST3, AU, standalone) | [`plugin/`](plugin/) | Builds and passes its tests on Linux. **Not yet built on macOS or Windows, or tried in a music app.** AU is macOS only and untested. |
+| Plugin (VST3, AU, standalone) | [`plugin/`](plugin/) | Builds on macOS, Windows and Linux. Sound engine tests pass on macOS and Linux. **Not yet tried in a music app.** AU is macOS only. |
 | Browser synth | [`web/`](web/) | Works. Open `web/index.html`. |
 | Main circuit board, rev C | [`hardware/main-board/`](hardware/main-board/) | **Draft. Never built or powered. No engineer review.** |
 | Enclosure, keys and knobs | [`hardware/enclosure/`](hardware/enclosure/) | 3D model and export files. **Never manufactured.** |
@@ -22,7 +22,9 @@ So you can use the software now, but you cannot yet build a working instrument f
 
 ## Quick start
 
-**Browser:** open `web/index.html`.
+**Browser:** download the repository (Code > Download ZIP) and open `web/index.html`. Nothing to install.
+
+**Ready-built plugin:** sign in to GitHub, open the [Actions](../../actions) tab, pick the latest successful build and download the file for your system. These builds are not signed, so macOS and Windows will probably warn you or block them. Building it yourself, below, usually avoids that.
 
 **Plugin on macOS:**
 
@@ -56,4 +58,4 @@ This is an unreviewed hardware design. Have someone qualified check the circuit 
 
 ## Trademarks
 
-MS-30 is an independent project, inspired by classic semi-modular synthesizers. It is not affiliated with or endorsed by Korg or any other maker. Other names belong to their owners. VST is a trademark of Steinberg Media Technologies GmbH.
+MS-30 Synth is an independent project, inspired by classic semi-modular synthesizers. It is not affiliated with or endorsed by Korg or any other maker. Other names belong to their owners. VST is a trademark of Steinberg Media Technologies GmbH.

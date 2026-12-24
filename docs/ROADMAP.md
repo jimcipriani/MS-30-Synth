@@ -9,7 +9,9 @@
 - [ ] Drawn schematic
 
 ## Plugin
-- [ ] Build and test on macOS and Windows, and in common music apps
+- [x] Build on macOS and Windows
+- [ ] Test in common music apps on macOS and Windows
+- [ ] Signed installers
 - [ ] Automatable patch cables
 - [ ] Compare the filter by ear and measurement with real hardware
 - [ ] Better anti-aliasing for triangle and ring modulation
@@ -21,4 +23,4 @@
 - [ ] Match the plugin's rendered look
 
 ## Project
-- [ ] Decide on the name. "MS-30" reads close to Korg's MS line, so choosing another before wide release is sensible. This is not legal advice.
+- [ ] Check the name. The project is called MS-30 Synth, which still reads close to Korg's MS line. Get advice before selling anything under it.

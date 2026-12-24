@@ -19,8 +19,8 @@ if(APPLE)
 endif()
 
 juce_add_plugin(MS30
-  PRODUCT_NAME "MS-30"
-  COMPANY_NAME "MS-30 project"
+  PRODUCT_NAME "MS-30 Synth"
+  COMPANY_NAME "MS-30 Synth project"
   BUNDLE_ID org.ms30project.ms30
   PLUGIN_MANUFACTURER_CODE Ms3p
   PLUGIN_CODE Ms30

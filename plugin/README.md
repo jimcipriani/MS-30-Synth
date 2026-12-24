@@ -1,4 +1,4 @@
-# MS-30 plugin
+# MS-30 Synth plugin
 
 A JUCE plugin around a dependency-free C++17 sound engine. Version 1.0.0.
 
@@ -17,7 +17,7 @@ Builds a universal VST3, AU and standalone app, and copies both plugins into you
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build --config Release -j 4
 
-## Windows (untested)
+## Windows (builds; not yet tried in a music app)
     cmake -S . -B build
     cmake --build build --config Release
 
@@ -32,7 +32,7 @@ VST3 host test, after building the plugin (needs a JUCE checkout):
 
     cmake -S test/host -B build/host -DJUCE_DIR=$PWD/build/_deps/juce-src -DCMAKE_BUILD_TYPE=Release
     cmake --build build/host --config Release
-    build/host/host_artefacts/Release/host "$PWD/build/MS30_artefacts/Release/VST3/MS-30.vst3"
+    build/host/host_artefacts/Release/host "$PWD/build/MS30_artefacts/Release/VST3/MS-30 Synth.vst3"
 
 ## Using it
 - Drag a knob up or right to turn it. Shift for fine control, double click to reset, scroll also works.

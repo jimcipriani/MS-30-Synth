@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds MS-30 on a Mac (VST3, AU and standalone app) and installs the plugins for your user.
+# Builds MS-30 Synth on a Mac (VST3, AU and standalone app) and installs the plugins for your user.
 set -e
 cd "$(dirname "$0")"
 xcode-select -p >/dev/null 2>&1 || { echo "Install Apple's command line tools first:  xcode-select --install"; exit 1; }
@@ -10,7 +10,7 @@ echo "Building (several minutes)..."
 cmake --build build-mac --config Release -j "$(sysctl -n hw.ncpu)"
 OUT="build-mac/MS30_artefacts/Release"
 mkdir -p "$HOME/Library/Audio/Plug-Ins/VST3" "$HOME/Library/Audio/Plug-Ins/Components"
-ditto "$OUT/VST3/MS-30.vst3" "$HOME/Library/Audio/Plug-Ins/VST3/MS-30.vst3"
-ditto "$OUT/AU/MS-30.component" "$HOME/Library/Audio/Plug-Ins/Components/MS-30.component"
+ditto "$OUT/VST3/MS-30 Synth.vst3" "$HOME/Library/Audio/Plug-Ins/VST3/MS-30 Synth.vst3"
+ditto "$OUT/AU/MS-30 Synth.component" "$HOME/Library/Audio/Plug-Ins/Components/MS-30 Synth.component"
 echo
-echo "Done. Rescan plugins in your music app. Standalone app: $OUT/Standalone/MS-30.app"
+echo "Done. Rescan plugins in your music app. Standalone app: $OUT/Standalone/MS-30 Synth.app"

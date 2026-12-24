@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// MS-30 sound engine. Plain C++17 with no dependencies, so the same file can go into
+// MS-30 Synth sound engine. Plain C++17 with no dependencies, so the same file can go into
 // the plugin and into firmware.
 #pragma once
 #include <algorithm>
