@@ -41,7 +41,8 @@ VST3 host test, after building the plugin (needs a JUCE checkout):
 - Drag the corner to resize.
 - MIDI: notes, velocity, pitch bend, mod wheel (vibrato at the LFO rate), sustain pedal, CC16 for the touch strip.
 - EXT IN can take your music app's sidechain. The "Sidechain follower" sound is silent without one.
-- The starter sounds are the plugin's programs. Your own sounds are saved with your project or as host presets.
+- The built-in sounds are the plugin's programs, grouped as Classic, Techno, House, Tech House, EDM, Trance, Drum & Bass and Dubstep. Your own sounds are saved with your project or as host presets.
+- Picking a built-in sound also sets sub, drive, drift, sync, legato and LFO tempo sync. The wobbles follow your project's tempo.
 
 ## Layout
 - `engine/ms30_engine.h`: the sound

@@ -21,7 +21,7 @@ public:
     int getNumPrograms() override { return ms30::numPresets; }
     int getCurrentProgram() override { return program; }
     void setCurrentProgram(int) override;
-    const juce::String getProgramName(int i) override { return juce::isPositiveAndBelow(i, ms30::numPresets) ? ms30::presets[i].name : ""; }
+    const juce::String getProgramName(int i) override { return juce::isPositiveAndBelow(i, ms30::numPresets) ? juce::String(ms30::categoryOf(i)) + ": " + ms30::presets[i].name : juce::String(); }
     void changeProgramName(int, const juce::String&) override {}
     void getStateInformation(juce::MemoryBlock&) override;
     void setStateInformation(const void*, int) override;

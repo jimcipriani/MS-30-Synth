@@ -362,10 +362,14 @@ MS30Editor::MS30Editor(MS30Processor& p)
     setLookAndFeel(&look);
     addAndMakeVisible(panel); addAndMakeVisible(strip); addAndMakeVisible(keys);
 
-    for (int i = 0; i < numPresets; ++i) preset.addItem(presets[i].name, i + 1);
+    for (int c = 0; c < numCategories; ++c) {
+        preset.addSectionHeading(categories[c].name);
+        const int end = c + 1 < numCategories ? categories[c + 1].first : numPresets;
+        for (int i = categories[c].first; i < end; ++i) preset.addItem(presets[i].name, i + 1);
+    }
     preset.setSelectedId(proc.getCurrentProgram() + 1, juce::dontSendNotification);
     preset.onChange = [this] { proc.loadPreset(preset.getSelectedId() - 1); };
-    preset.setTitle("Starter sound");
+    preset.setTitle("Sound");
     addAndMakeVisible(preset);
     clear.onClick = [this] { for (int i = 0; i < NUM_IN; ++i) proc.setPatch(i, -1); };
     addAndMakeVisible(clear);
@@ -426,11 +430,27 @@ MS30Editor::MS30Editor(MS30Processor& p)
     }
     setSize(w, juce::roundToInt((double) w * baseH / baseW));
     startTimerHz(15);
+
+    // the computer keyboard should always play, so clicking a control leaves the focus on the keys
+    std::function<void(juce::Component&)> keepFocus = [&](juce::Component& c) {
+        if (&c != &keys) c.setMouseClickGrabsKeyboardFocus(false);
+        for (auto* child : c.getChildren()) keepFocus(*child);
+    };
+    keepFocus(*this);
 }
 
 MS30Editor::~MS30Editor() { proc.touched = false; setLookAndFeel(nullptr); }
 
 void MS30Editor::timerCallback() {
+    if (isShowing() && juce::Component::getCurrentlyModalComponent() == nullptr && ! keys.hasKeyboardFocus(true)) {
+        auto* focused = juce::Component::getCurrentlyFocusedComponent();
+        auto* window = getPeer();
+        // only take the focus from our own window, never from the music app
+        if (focused != nullptr ? (focused == this || isParentOf(focused) || focused == getTopLevelComponent())
+                               : (window != nullptr && window->isFocused()))
+            keys.grabKeyboardFocus();
+    }
+
     if (preset.getSelectedId() != proc.getCurrentProgram() + 1) preset.setSelectedId(proc.getCurrentProgram() + 1, juce::dontSendNotification);
 }
 

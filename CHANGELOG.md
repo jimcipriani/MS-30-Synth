@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Plugin: the computer keyboard keeps playing after you click a knob, button or menu
+- Plugin: 35 new dance music sounds in seven categories, with section headings in the sound menu
 - Project, plugin and browser synth renamed from MS-30 to MS-30 Synth. The panel logo stays MS-30.
 - Plugin builds confirmed on macOS and Windows
 

@@ -62,7 +62,10 @@ static const JackInfo jackInfo[NUM_IN + NUM_OUT] = {
 
 struct KV { int knob; float value; };
 struct Cable { int in, out; };
-struct Preset { const char* name; int nk; KV k[18]; int nc; Cable c[4]; };
+// Panel switches a sound also sets. lfo is the tempo division: 0 off, 1 = 1 bar, 2 = 1/2, 3 = 1/4,
+// 4 = 1/4 triplet, 5 = 1/8, 6 = 1/8 triplet, 7 = 1/16, 8 = 1/32
+struct Ex { float sub = 0, drive = 0, drift = .25f; int lfo = 0; bool sync = false, legato = false; };
+struct Preset { const char* name; int nk; KV k[22]; int nc; Cable c[4]; Ex x; };
 
 static const Preset presets[] = {
     {"Scream lead",14,{{HPQ,.45f},{W1,1.f/3},{M2,.8f},{W2,0},{PT2,.504f},{O2,1.f/3},{GLIDE,.25f},{LP,.42f},{LPQ,.82f},{LPE,.75f},{E2A,.05f},{E2D,.62f},{E2S,.35f},{HP,.2f}},0,{}},
@@ -75,7 +78,50 @@ static const Preset presets[] = {
     {"Wind",9,{{W1,1},{M2,0},{LP,.42f},{LPQ,.72f},{LPL,.45f},{RATE,.12f},{HP,.3f},{E2A,.75f},{E2R,.8f}},0,{}},
     {"Strip wah",8,{{W1,2.f/3},{PW,.35f},{M2,.8f},{PT2,.502f},{LP,.5f},{LPQ,.72f},{LPE,.72f},{E2S,1}},1,{{I_LO,O_TOUCH}}},
     {"Sidechain follower",11,{{W1,1.f/3},{M2,.6f},{LP,.35f},{LPQ,.6f},{LPE,.6f},{E2A,.05f},{E2D,.55f},{E2S,.4f},{XLEV,.42f},{XHI,.35f},{XTHR,.1f}},3,{{I_CV12,O_PITCH},{I_TRIG,O_PULSE},{I_GAIN,O_FOLLOW}}},
+
+    // dance music sounds, grouped as in categories[] below. Add new ones at the end of the list
+    // so that the program number saved in older projects still points at the same sound.
+    {"Rumble Bass",8,{{O1,0},{LP,.24f},{LPQ,.45f},{LPE,.5f},{E2A,0},{E2D,.55f},{E2S,.2f},{E2R,.45f}},0,{},{0.80f,0.60f,0.25f,0,false,false}},
+    {"Acid Line",9,{{O1,1.f/3},{LP,.2f},{LPQ,.84f},{LPE,.74f},{E2A,0},{E2D,.48f},{E2S,.15f},{E2R,.25f},{GLIDE,.3f}},0,{},{0.00f,0.45f,0.25f,0,false,true}},
+    {"Hard Kick",11,{{W1,0},{O1,0},{M1,.3f},{LP,.11f},{LPQ,.97f},{LPE,.73f},{E2A,0},{E2D,.5f},{E2S,0},{E2R,.45f},{VOL,1}},0,{},{0.00f,0.30f,0.00f,0,false,false}},
+    {"Metal Stab",13,{{W1,2.f/3},{M2,1},{W2,1},{PT2,.75f},{M1,.3f},{LP,.6f},{LPQ,.5f},{LPE,.45f},{HP,.3f},{E2A,0},{E2D,.42f},{E2S,0},{E2R,.3f}},0,{},{0.00f,0.40f,0.25f,0,false,false}},
+    {"Noise Hat",7,{{W1,1},{HP,.86f},{E2A,0},{E2D,.28f},{E2S,0},{E2R,.22f},{VOL,1}},0,{},{0.00f,0.00f,0.00f,0,false,false}},
+    {"Organ Bass",12,{{W1,2.f/3},{O1,1.f/3},{M2,.45f},{W2,1.f/3},{PW,0},{LP,.5f},{LPQ,.2f},{LPE,.4f},{E2A,0},{E2D,.5f},{E2S,.5f},{E2R,.25f}},0,{},{0.30f,0.00f,0.25f,0,false,false}},
+    {"Deep Sub",6,{{W1,0},{O1,1.f/3},{LP,.4f},{E2A,.1f},{E2S,.9f},{E2R,.3f}},0,{},{0.70f,0.00f,0.10f,0,false,false}},
+    {"Fifth Stab",9,{{M2,1},{PT2,.792f},{LP,.45f},{LPQ,.35f},{LPE,.6f},{E2A,0},{E2D,.47f},{E2S,0},{E2R,.38f}},0,{},{0.00f,0.15f,0.40f,0,false,false}},
+    {"Soft Pluck",11,{{W1,0},{M2,.35f},{W2,1.f/3},{O2,2.f/3},{LP,.35f},{LPQ,.4f},{LPE,.65f},{E2A,0},{E2D,.46f},{E2S,0},{E2R,.45f}},0,{},{}},
+    {"Vocal Lead",13,{{W1,2.f/3},{PW,.45f},{LP,.45f},{LPQ,.7f},{LPE,.35f},{HP,.35f},{HPQ,.55f},{GLIDE,.22f},{FML,.1f},{RATE,.74f},{E1D,.55f},{E1A,.6f},{E2S,.85f}},0,{},{0.00f,0.00f,0.25f,0,false,true}},
+    {"Bounce Bass",10,{{W1,2.f/3},{O1,1.f/3},{PW,.3f},{LP,.3f},{LPQ,.5f},{LPE,.66f},{E2A,0},{E2D,.42f},{E2S,0},{E2R,.2f}},0,{},{0.50f,0.35f,0.25f,0,false,false}},
+    {"Rolling Bass",11,{{O1,1.f/3},{M2,.5f},{W2,1.f/3},{O2,0},{LP,.27f},{LPQ,.55f},{LPE,.62f},{E2A,0},{E2D,.46f},{E2S,.25f},{E2R,.18f}},0,{},{0.00f,0.30f,0.25f,0,false,false}},
+    {"Donk",13,{{W1,0},{O1,1.f/3},{M2,.5f},{W2,1},{O2,0},{PT2,1},{LP,.3f},{LPQ,.72f},{LPE,.72f},{E2A,0},{E2D,.37f},{E2S,0},{E2R,.25f}},0,{},{0.40f,0.25f,0.25f,0,false,false}},
+    {"Blip",11,{{W1,2.f/3},{O1,1},{PW,.2f},{LP,.4f},{LPQ,.8f},{LPE,.55f},{HP,.3f},{E2A,0},{E2D,.33f},{E2S,0},{E2R,.3f}},0,{},{}},
+    {"Shaker",8,{{W1,1},{HP,.82f},{HPQ,.3f},{E2A,.22f},{E2D,.34f},{E2S,0},{E2R,.25f},{VOL,1}},0,{},{0.00f,0.00f,0.00f,0,false,false}},
+    {"Big Saw Lead",7,{{M2,1},{PT2,.5058f},{LP,.82f},{LPQ,.2f},{E2A,0},{E2S,.9f},{E2R,.38f}},0,{},{0.35f,0.25f,0.60f,0,false,false}},
+    {"Festival Pluck",10,{{M2,.6f},{W2,1.f/3},{O2,2.f/3},{LP,.34f},{LPQ,.35f},{LPE,.72f},{E2A,0},{E2D,.48f},{E2S,0},{E2R,.42f}},0,{},{0.00f,0.20f,0.40f,0,false,false}},
+    {"Sidechain Pump",9,{{O1,1.f/3},{M2,1},{PT2,.5067f},{LP,.5f},{LPQ,.25f},{LPL,.6f},{SHAPE,.96f},{E2S,1},{E2R,.3f}},0,{},{0.40f,0.00f,0.50f,3,false,false}},
+    {"Sync Lead",8,{{M2,1},{PT2,.792f},{M1,.35f},{LP,.75f},{LPQ,.25f},{FME,0},{GLIDE,.18f},{E2S,.85f}},0,{},{0.00f,0.30f,0.25f,0,true,true}},
+    {"Noise Riser",8,{{W1,1},{LP,.12f},{LPQ,.7f},{LPE,.85f},{E2A,.9f},{E2D,.8f},{E2S,1},{E2R,.5f}},0,{},{0.00f,0.00f,0.00f,0,false,false}},
+    {"Gated Saw",9,{{M2,1},{PT2,.5062f},{LP,.62f},{LPQ,.25f},{LPE,.35f},{E2A,0},{E2D,.47f},{E2S,0},{E2R,.3f}},0,{},{0.00f,0.00f,0.60f,0,false,false}},
+    {"Offbeat Bass",8,{{O1,1.f/3},{LP,.3f},{LPQ,.35f},{LPE,.6f},{E2A,0},{E2D,.48f},{E2S,.3f},{E2R,.2f}},0,{},{0.55f,0.20f,0.25f,0,false,false}},
+    {"Soaring Lead",13,{{M2,.5f},{W2,1.f/3},{O2,2.f/3},{LP,.68f},{LPQ,.3f},{GLIDE,.28f},{FML,.09f},{RATE,.73f},{E1D,.6f},{E1A,.55f},{E2A,.3f},{E2S,.9f},{E2R,.55f}},0,{},{0.00f,0.15f,0.25f,0,false,true}},
+    {"Octave Arp",9,{{M2,.8f},{O2,2.f/3},{LP,.42f},{LPQ,.55f},{LPE,.62f},{E2A,0},{E2D,.42f},{E2S,0},{E2R,.4f}},0,{},{}},
+    {"Wide Swell",10,{{O1,1.f/3},{M2,1},{PT2,.5083f},{LP,.3f},{LPQ,.3f},{LPL,.3f},{RATE,.2f},{E2A,.72f},{E2S,1},{E2R,.72f}},0,{},{0.00f,0.00f,0.80f,0,false,false}},
+    {"Reese Bass",11,{{O1,1.f/3},{M2,1},{O2,0},{PT2,.5092f},{LP,.38f},{LPQ,.3f},{LPL,.22f},{RATE,.22f},{E2A,.1f},{E2S,1},{E2R,.3f}},0,{},{0.55f,0.55f,0.60f,0,false,true}},
+    {"Neuro Growl",13,{{W1,2.f/3},{O1,1.f/3},{M2,.9f},{O2,0},{PT2,.5125f},{PW,.35f},{LP,.3f},{LPQ,.72f},{LPL,.5f},{HP,.12f},{HPQ,.45f},{E2S,1},{E2R,.3f}},0,{},{0.50f,0.75f,0.25f,6,false,true}},
+    {"Liquid Sub",7,{{W1,0},{O1,1.f/3},{LP,.45f},{GLIDE,.3f},{E2A,.15f},{E2S,1},{E2R,.4f}},0,{},{0.75f,0.10f,0.10f,0,false,true}},
+    {"Jungle Siren",7,{{W1,2.f/3},{PW,.1f},{LP,.65f},{LPQ,.55f},{FML,.55f},{SHAPE,.5f},{E2S,1}},0,{},{0.00f,0.20f,0.25f,3,false,false}},
+    {"Snap Snare",12,{{W1,1},{M2,.35f},{W2,1.f/3},{M1,.8f},{HP,.5f},{LP,.85f},{LPE,.3f},{E2A,0},{E2D,.4f},{E2S,0},{E2R,.35f},{VOL,.95f}},0,{},{0.00f,0.35f,0.00f,0,false,false}},
+    {"Wobble 1/4",11,{{O1,1.f/3},{M2,.9f},{W2,1.f/3},{O2,0},{PT2,.5042f},{LP,.34f},{LPQ,.66f},{LPL,.68f},{SHAPE,.5f},{E2S,1},{E2R,.3f}},0,{},{0.70f,0.60f,0.25f,3,false,true}},
+    {"Wobble 1/8",11,{{O1,1.f/3},{M2,.9f},{W2,1.f/3},{O2,0},{PT2,.5042f},{LP,.34f},{LPQ,.7f},{LPL,.68f},{SHAPE,.5f},{E2S,1},{E2R,.3f}},0,{},{0.70f,0.60f,0.25f,5,false,true}},
+    {"Triplet Talker",11,{{W1,2.f/3},{O1,1.f/3},{PW,.25f},{LP,.36f},{LPQ,.75f},{LPL,.55f},{HP,.2f},{HPQ,.6f},{HPL,.45f},{SHAPE,.5f},{E2S,1}},0,{},{0.60f,0.70f,0.25f,6,false,true}},
+    {"Screech",8,{{M2,.8f},{PT2,1},{LP,.55f},{LPQ,.86f},{LPL,.45f},{HP,.3f},{SHAPE,.9f},{E2S,1}},0,{},{0.00f,0.80f,0.25f,7,true,false}},
+    {"Sub Drop",10,{{W1,0},{O1,2.f/3},{M1,1},{LP,.45f},{FME,.62f},{E1A,.8f},{E1R,.6f},{E2S,1},{E2R,.6f},{VOL,.9f}},1,{{I_FM,O_INV1}},{0.30f,0.20f,0.00f,0,false,false}},
 };
 static const int numPresets = int(sizeof(presets) / sizeof(presets[0]));
+
+struct Category { const char* name; int first; };
+static const Category categories[] = { {"Classic",0},{"Techno",10},{"House",15},{"Tech House",20},{"EDM",25},{"Trance",30},{"Drum & Bass",35},{"Dubstep",40} };
+static const int numCategories = int(sizeof(categories) / sizeof(categories[0]));
+inline const char* categoryOf(int preset) { int c = 0; while (c + 1 < numCategories && preset >= categories[c + 1].first) ++c; return categories[c].name; }
 
 } // namespace ms30

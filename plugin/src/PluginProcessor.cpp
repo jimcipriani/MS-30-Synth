@@ -158,6 +158,9 @@ void MS30Processor::loadPreset(int index) {
     for (int i = 0; i < NUM_KNOBS; ++i) v[i] = knobInfo[i].def;
     for (int i = 0; i < p.nk; ++i) v[p.k[i].knob] = p.k[i].value;
     for (int i = 0; i < NUM_KNOBS; ++i) params.getParameter(knobInfo[i].id)->setValueNotifyingHost(v[i]);
+    auto set = [this](const char* id, float value) { auto* q = params.getParameter(id); q->setValueNotifyingHost(q->convertTo0to1(value)); };
+    set("sub", p.x.sub); set("drive", p.x.drive); set("drift", p.x.drift);
+    set("lfosync", (float) p.x.lfo); set("sync", p.x.sync ? 1.f : 0.f); set("legato", p.x.legato ? 1.f : 0.f);
     for (int i = 0; i < NUM_IN; ++i) engine.patch[i] = -1;
     for (int i = 0; i < p.nc; ++i) setPatch(p.c[i].in, p.c[i].out);
 }
