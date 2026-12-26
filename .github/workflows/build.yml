@@ -1,6 +1,8 @@
 name: build
 on:
   push:
+    branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 jobs:
@@ -19,10 +21,47 @@ jobs:
         if: runner.os != 'Windows'
         run: g++ -O3 -std=c++17 plugin/test/test_engine.cpp -o engine_test && ./engine_test demo.wav
       - name: Configure
-        run: cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Release ${{ runner.os == 'macOS' && '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"' || '' }}
       - name: Build
         run: cmake --build build --config Release -j 3
       - uses: actions/upload-artifact@v4
         with:
           name: MS-30-Synth-${{ runner.os }}
           path: build/MS30_artefacts/Release/
+      - name: Package for a release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          out="$PWD/MS-30-Synth-${{ github.ref_name }}-${{ runner.os }}.zip"
+          cp LICENSE THIRD_PARTY.md build/MS30_artefacts/Release/
+          cd build/MS30_artefacts/Release
+          items=(VST3 Standalone LICENSE THIRD_PARTY.md)
+          if [ "$RUNNER_OS" = macOS ]; then
+            items+=(AU)
+            for b in "VST3/MS-30 Synth.vst3" "AU/MS-30 Synth.component" "Standalone/MS-30 Synth.app"; do
+              codesign --force --deep -s - "$b"
+            done
+          fi
+          if [ "$RUNNER_OS" = Windows ]; then 7z a -tzip "$out" "${items[@]}"; else zip -qry "$out" "${items[@]}"; fi
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-${{ runner.os }}
+          path: MS-30-Synth-*.zip
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: plugin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: dist
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/*.zip --draft --verify-tag --title "MS-30 Synth ${{ github.ref_name }}" --notes-file .github/release-notes.md
