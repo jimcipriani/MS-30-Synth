@@ -417,6 +417,7 @@ MS30Editor::MS30Editor(MS30Processor& p)
 
     for (auto* l : { &lSub, &lDrive, &lDrift, &lVel, &lBend, &lPri, &lLfo, &lOct }) { l->setColour(juce::Label::textColourId, quiet); l->setBorderSize({}); }
     for (auto* s : { &sub, &drive, &drift, &velocity, &bend }) s->setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    keys.setBase(proc.keysBase);                     // where the player left it
     shift(0);
 
     int w = proc.editorWidth;                        // read first: setting limits resizes the window
@@ -452,10 +453,13 @@ void MS30Editor::timerCallback() {
     }
 
     if (preset.getSelectedId() != proc.getCurrentProgram() + 1) preset.setSelectedId(proc.getCurrentProgram() + 1, juce::dontSendNotification);
+    if (keys.base() != proc.keysBase) { keys.setBase(proc.keysBase); shift(0); }   // a project was loaded
 }
 
 void MS30Editor::shift(int octaves) {
     keys.setBase(keys.base() + 12 * octaves);
+    if (proc.keysBase.exchange(keys.base()) != keys.base())   // tell the music app there is something to save
+        proc.updateHostDisplay(juce::AudioProcessorListener::ChangeDetails().withNonParameterStateChanged(true));
     octave.setText(juce::MidiMessage::getMidiNoteName(keys.base(), true, true, 3), juce::dontSendNotification);
     octDown.setEnabled(keys.base() > 12); octUp.setEnabled(keys.base() < 84);
     if (getWidth() > 0) resized();

@@ -35,6 +35,8 @@ public:
     ms30::Engine engine;
     std::atomic<float> touch { 0 };
     std::atomic<bool> touched { false };
+    static constexpr int defaultKeysBase = 36;
+    std::atomic<int> keysBase { defaultKeysBase };   // lowest C on the drawn keyboard, saved with the project
     int editorWidth = 0;                         // remembered while the plugin is open
 
     // last part of the output, for the little screen

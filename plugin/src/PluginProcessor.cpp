@@ -173,6 +173,7 @@ void MS30Processor::getStateInformation(juce::MemoryBlock& data) {
     for (int i = 0; i < NUM_IN; ++i) cables.add(juce::String(engine.patch[i].load()));
     state.setProperty("cables", cables.joinIntoString(","), nullptr);
     state.setProperty("program", program, nullptr);
+    state.setProperty("keysBase", keysBase.load(), nullptr);
     if (auto xml = state.createXml()) copyXmlToBinary(*xml, data);
 }
 
@@ -182,6 +183,7 @@ void MS30Processor::setStateInformation(const void* data, int size) {
     auto state = juce::ValueTree::fromXml(*xml);
     auto cables = juce::StringArray::fromTokens(state.getProperty("cables").toString(), ",", "");
     program = juce::jlimit(0, numPresets - 1, (int) state.getProperty("program", 0));
+    keysBase = juce::jlimit(12, 84, (int) state.getProperty("keysBase", defaultKeysBase)) / 12 * 12;
     params.replaceState(state);
     for (int i = 0; i < NUM_IN; ++i) setPatch(i, i < cables.size() ? cables[i].getIntValue() : -1);
 }
