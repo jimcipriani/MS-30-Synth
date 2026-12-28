@@ -443,10 +443,16 @@ MS30Editor::MS30Editor(MS30Processor& p)
 MS30Editor::~MS30Editor() { proc.touched = false; setLookAndFeel(nullptr); }
 
 void MS30Editor::timerCallback() {
+    // a newly opened window takes the focus once; otherwise the music app plays the computer keys at its own octave
+    const bool opened = isShowing() && ! wasShowing;
+    wasShowing = isShowing();
+    if (opened && juce::Process::isForegroundProcess() && juce::Component::getCurrentlyModalComponent() == nullptr)
+        keys.grabKeyboardFocus();
+
     if (isShowing() && juce::Component::getCurrentlyModalComponent() == nullptr && ! keys.hasKeyboardFocus(true)) {
         auto* focused = juce::Component::getCurrentlyFocusedComponent();
         auto* window = getPeer();
-        // only take the focus from our own window, never from the music app
+        // after that, only take the focus from our own window, never from the music app
         if (focused != nullptr ? (focused == this || isParentOf(focused) || focused == getTopLevelComponent())
                                : (window != nullptr && window->isFocused()))
             keys.grabKeyboardFocus();

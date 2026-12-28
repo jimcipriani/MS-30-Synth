@@ -93,6 +93,7 @@ public:
 private:
     void timerCallback() override;
     void shift(int octaves);
+    bool wasShowing = false;
     juce::Rectangle<int> device;
     MS30Processor& proc;
     DarkLook look;
